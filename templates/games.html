@@ -81,95 +81,117 @@
 	</section>
 	<!-- Page top end-->
 
-	<!-- Games section -->
-	<section class="games-section">
-		<div class="container">
-			<ul class="game-filter">
-				<li><a href="{% url 'main:games' %}">ALL</a></li>
-				<li><a href="?letter=A">A</a></li>
-				<li><a href="?letter=B">B</a></li>
-				<li><a href="?letter=C">C</a></li>
-				<li><a href="?letter=D">D</a></li>
-				<li><a href="?letter=E">E</a></li>
-				<li><a href="?letter=F">F</a></li>
-				<li><a href="?letter=G">G</a></li>
-				<li><a href="?letter=H">H</a></li>
-				<li><a href="?letter=I">I</a></li>
-				<li><a href="?letter=J">J</a></li>
-				<li><a href="?letter=K">K</a></li>
-				<li><a href="?letter=L">L</a></li>
-				<li><a href="?letter=M">M</a></li>
-				<li><a href="?letter=N">N</a></li>
-				<li><a href="?letter=O">O</a></li>
-				<li><a href="?letter=P">P</a></li>
-				<li><a href="?letter=Q">Q</a></li>
-				<li><a href="?letter=R">R</a></li>
-				<li><a href="?letter=S">S</a></li>
-				<li><a href="?letter=T">T</a></li>
-				<li><a href="?letter=U">U</a></li>
-				<li><a href="?letter=V">V</a></li>
-				<li><a href="?letter=W">W</a></li>
-				<li><a href="?letter=X">X</a></li>
-				<li><a href="?letter=Y">Y</a></li>
-				<li><a href="?letter=Z">Z</a></li>
-			</ul>
-			<div class="row">
-				<div class="col-xl-7 col-lg-8 col-md-7">
-					<div class="row">
-						{% for game in games %}
-						<div class="col-lg-4 col-md-6">
-							<div class="game-item">
-								{% if game.image %}
-									<img src="{{ game.image.url }}" alt="{{ game.title }}">
-								{% endif %}
-								<h5>{{ game.title }}</h5>
-								<a href="{% url 'main:game_detail' game.slug %}" class="read-more">Read More <img src="{% static 'img/icons/double-arrow.png' %}" alt="#"/></a>
-							</div>
-						</div>
-						{% empty %}
-						<div class="col-12 text-white">
-							<h4>Игр пока нет</h4>
-							<p>Добавьте игры через панель администратора, чтобы они появились в каталоге.</p>
-						</div>
-						{% endfor %}
-					</div>
-				</div>
 
-				<div class="col-xl-3 col-lg-4 col-md-5 sidebar game-page-sideber">
-					<div id="stickySidebar">
-						<!-- Категории / Жанры -->
-						<div class="widget-item">
-							<div class="categories-widget">
-								<h4 class="widget-title">Categories</h4>
-								<ul>
-									{% for cat in categories %}
-										<li><a href="{% url 'main:category' cat.slug %}">{{ cat.name }}</a></li>
-									{% empty %}
-										<li><span class="text-white">Нет категорий</span></li>
-									{% endfor %}
-								</ul>
-							</div>
-						</div>
+<!-- Games section -->
+<section class="games-section games-catalog">
+    <div class="container">
 
-						<!-- Платформы -->
-						<div class="widget-item">
-							<div class="categories-widget">
-								<h4 class="widget-title">Platform</h4>
-								<ul>
-									{% for plat in platforms %}
-										<li><a href="{% url 'main:platform' plat.slug %}">{{ plat.name }}</a></li>
-									{% empty %}
-										<li><span class="text-white">Нет платформ</span></li>
-									{% endfor %}
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Games end-->
+        <!-- Alphabet filter -->
+        <ul class="game-filter">
+            <li><a href="{% url 'main:games' %}">ALL</a></li>
+            {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+            <li><a href="?letter={{ letter }}">{{ letter }}</a></li>
+            {% endfor %}
+        </ul>
+
+        <div class="row">
+
+            <!-- Games -->
+            <div class="col-xl-9 col-lg-8 col-md-12">
+                <div class="row games-grid">
+
+                    {% for game in games %}
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
+                        <div class="game-card">
+
+                            <a href="{% url 'main:game_detail' game.slug %}"
+                               class="game-card-image">
+
+                                {% if game.image %}
+                                <img src="{{ game.image.url }}"
+                                     alt="{{ game.title }}">
+                                {% endif %}
+
+                            </a>
+
+                            <div class="game-card-content">
+
+                                <h5>
+                                    <a href="{% url 'main:game_detail' game.slug %}">
+                                        {{ game.title }}
+                                    </a>
+                                </h5>
+
+                                <div class="game-card-date">
+                                    {{ game.release_date|date:"d.m.Y" }}
+                                </div>
+
+                                <a href="{% url 'main:game_detail' game.slug %}"
+                                   class="game-card-button">
+                                    Read More
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="empty-games">
+                            <h3>Игр пока нет</h3>
+                            <p>Добавьте игры через панель администратора.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-xl-3 col-lg-4 col-md-12 sidebar">
+                <div class="games-sidebar">
+
+                    <div class="games-widget">
+                        <h4>Categories</h4>
+
+                        <ul>
+                            {% for cat in categories %}
+                            <li>
+                                <a href="{% url 'main:category' cat.slug %}">
+                                    {{ cat.name }}
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li>Нет категорий</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="games-widget">
+                        <h4>Platforms</h4>
+
+                        <ul>
+                            {% for plat in platforms %}
+                            <li>
+                                <a href="{% url 'main:platform' plat.slug %}">
+                                    {{ plat.name }}
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li>Нет платформ</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Games end -->
+
 
 	<!-- Featured section -->
 	<section class="featured-section">

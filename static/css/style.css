@@ -1766,3 +1766,162 @@ ol {
 		margin-bottom: 20px;
 	}
 }
+
+/* ===================================
+   ENDGAME - MODERN GAMES CATALOG
+=================================== */
+
+.games-catalog {
+    padding: 70px 0;
+}
+
+.games-catalog .games-grid {
+    row-gap: 35px;
+}
+
+.game-card {
+    height: 100%;
+    overflow: hidden;
+    background: rgba(25, 12, 48, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff2a8a;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.game-card-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.game-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-card-image img {
+    transform: scale(1.07);
+}
+
+.game-card-content {
+    padding: 20px;
+}
+
+.game-card-content h5 {
+    min-height: 42px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.game-card-content h5 a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.game-card-content h5 a:hover {
+    color: #ff2a8a;
+}
+
+.game-card-date {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.game-card-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff2a8a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.game-card-button:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.game-card-button span {
+    font-size: 18px;
+}
+
+.games-sidebar {
+    position: sticky;
+    top: 30px;
+}
+
+.games-widget {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: rgba(25, 12, 48, 0.75);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.games-widget h4 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.games-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.games-widget ul li {
+    margin-bottom: 13px;
+}
+
+.games-widget ul li a {
+    color: #aaa;
+    font-size: 13px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.games-widget ul li a:hover {
+    color: #ff2a8a;
+    padding-left: 5px;
+}
+
+.empty-games {
+    padding: 50px 20px;
+    color: #fff;
+    text-align: center;
+    background: rgba(25, 12, 48, 0.7);
+    border-radius: 12px;
+}
+
+@media (max-width: 767px) {
+    .game-card-image {
+        height: 230px;
+    }
+
+    .games-sidebar {
+        position: static;
+        margin-top: 40px;
+    }
+
+    .games-catalog {
+        padding: 40px 0;
+    }
+}
